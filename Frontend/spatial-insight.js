@@ -133,7 +133,8 @@ function _runPoint(pointFeature, gamaFC, config, label) {
         try { if (turf.booleanPointInPolygon(pointFeature, d)) containing.push(d); } catch {}
     });
     const counts = _countFacilities(containing, config.facilityData);
-    _render({ selectionType: label, districts: containing, areaKm2: null, counts, config });
+    const [lng, lat] = pointFeature.geometry.coordinates;
+    _render({ selectionType: label, districts: containing, areaKm2: null, counts, config, coords: [lat, lng] });
 }
 
 // ---------------------------------------------------------------------------
@@ -171,7 +172,7 @@ function _breakdownRows(counts) {
 // ---------------------------------------------------------------------------
 // Render panel content
 // ---------------------------------------------------------------------------
-function _render({ selectionType, districts, areaKm2, counts, config }) {
+function _render({ selectionType, districts, areaKm2, counts, config, coords = null }) {
     if (!_body) return;
 
     const names        = districts.map(d => d.properties.ADM2_EN || 'Unknown');
@@ -205,6 +206,12 @@ function _render({ selectionType, districts, areaKm2, counts, config }) {
             <div class="ip-label">District(s)${!isPoint && names.length > 1 ? ` (${names.length})` : ''}</div>
             ${names.map(n => `<span class="ip-tag">${n}</span>`).join('')}
         </div>
+
+        ${isPoint && coords ? `
+        <div class="ip-section">
+            <div class="ip-label">Coordinates</div>
+            <p class="ip-insight-text ip-coords">${coords[0].toFixed(6)}°, ${coords[1].toFixed(6)}°</p>
+        </div>` : ''}
 
         ${areaKm2 !== null ? `
         <div class="ip-section">
