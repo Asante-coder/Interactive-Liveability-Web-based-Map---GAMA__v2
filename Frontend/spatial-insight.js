@@ -5,9 +5,11 @@
  * collapsible side-tab panel: district tags, summary sentence, analyst notes.
  */
 
-let _panel    = null;
-let _body     = null;
-let _expanded = false;
+let _panel       = null;
+let _body        = null;
+let _expanded    = false;
+let _drawnLayer  = null;
+let _map         = null;
 
 /**
  * @param {L.Map} map
@@ -21,11 +23,15 @@ let _expanded = false;
 export function initSpatialInsight(map, gamaFC, config) {
     _panel = document.getElementById(config.panelId);
     if (!_panel) return;
+    _map = map;
 
     _buildShell();
     _showPlaceholder();
 
     map.on('pm:create', (e) => {
+        _clearDrawn();           // remove previous shape before storing new one
+        _drawnLayer = e.layer;   // track so next draw or click can remove it
+
         let feature;
 
         if (e.shape === 'Circle') {
@@ -43,8 +49,18 @@ export function initSpatialInsight(map, gamaFC, config) {
         }
     });
 
+    // If user removes a layer via Geoman's delete tool, sync state and reset panel
+    map.on('pm:remove', (e) => {
+        if (e.layer === _drawnLayer) {
+            _drawnLayer = null;
+            _showPlaceholder();
+            _collapse();
+        }
+    });
+
     map.on('click', (e) => {
         if (map.pm.globalDrawModeEnabled()) return;
+        _clearDrawn();           // switching to click-point clears any drawn polygon
         const pt = turf.point([e.latlng.lng, e.latlng.lat]);
         _runPoint(pt, gamaFC, config, 'Point');
     });
@@ -81,6 +97,18 @@ function _showPlaceholder() {
 function _expand() {
     _expanded = true;
     if (_panel) _panel.classList.add('ip-expanded');
+}
+
+function _collapse() {
+    _expanded = false;
+    if (_panel) _panel.classList.remove('ip-expanded');
+}
+
+function _clearDrawn() {
+    if (_drawnLayer && _map) {
+        _map.removeLayer(_drawnLayer);
+        _drawnLayer = null;
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -203,7 +231,17 @@ function _render({ selectionType, districts, areaKm2, counts, config }) {
                 ${notes.map(n => `<li>${n}</li>`).join('')}
             </ul>
         </div>
+
+        <div class="ip-clear-wrap">
+            <button class="ip-clear-btn" id="ip-clear-btn">Clear selection</button>
+        </div>
     `;
+
+    document.getElementById('ip-clear-btn').addEventListener('click', () => {
+        _clearDrawn();
+        _showPlaceholder();
+        _collapse();
+    });
 
     _expand();
 }

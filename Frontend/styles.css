@@ -477,3 +477,30 @@ footer {
   margin-bottom: 0;
 }
 
+/* ----------------------------------------------------------------
+   Clear selection button — sits at the bottom of the result view
+   ---------------------------------------------------------------- */
+.ip-clear-wrap {
+  text-align: center;
+  padding-top: 10px;
+  margin-top: 2px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.ip-clear-btn {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #bbb;
+  font-size: 10px;
+  font-family: inherit;
+  padding: 4px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.ip-clear-btn:hover {
+  border-color: #e07a1a;
+  color: #e07a1a;
+}
+
