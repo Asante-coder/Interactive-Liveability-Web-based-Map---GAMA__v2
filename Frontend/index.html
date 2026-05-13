@@ -37,17 +37,17 @@
     crossorigin="anonymous"
 ></script>
 <script src="https://cdn.jsdelivr.net/npm/@geoman-io/leaflet-geoman-free@latest/dist/leaflet-geoman.min.js"></script>
+
+
+
 </head>
 <body>
     <header>
-      <p id="work">Page under construction @ Group 2</p>
-      
     <nav class="navbar">
-      <h1>GAMA Liveability Indicators</h1>
+      <h1>Interactive Liveability GIS-based WebApp</h1>
       <ul class="nav-links">
         <li><a href="#">Home</a></li>
-        <li><a href="#">Indicators</a></li>
-        <li><a href="#">Contact</a></li>
+        <!-- <li><a href="/Frontend/team.html">The Team</a></li> -->
       </ul>
     </nav>
   </header>
@@ -59,21 +59,24 @@
         Liveability refers to the quality of life experienced by people living in urban areas. 
         Key indicators include access to health care, green spaces, education, transport, and clean air.
       </p>
+      <p> <h2>Study Area:</h2></p>
+      <p>Greater Accra Metropolitan Area, GAMA</p>
     </section>
 
     <section id="map-container">
-      <h2>Study Area</h2>
-      <div id="map"></div>
+     
+      <div id="home-map"></div>
 
     </section>
 
     <section class="grid">
-      <div id="health" class="card">Health Spatial Accessibility</div>
-      <div id="education" class="card">Educational Spatial Accessibility</div>
-      <div id="transport" class="card">Transportation Spatial Accessibility</div>
-      <div id="buildingDensity" class="card">Building Density</div>
-      <div id="greenSpaces" class="card">Green Spaces</div>
-      <div id="flood" class="card">Flood Susceptibilty</div>
+      <a href="/Frontend/health.html"><div id="health" class="card">Health Spatial Accessibility</div></a>
+       <a href="/Frontend/education.html"><div id="education" class="card">Educational Spatial Accessibility</div></a>
+       <a href="/Frontend/transport.html"><div id="transport" class="card">Transportation Spatial Accessibility</div></a>
+       <a href="/Frontend/popDensity.html"><div id="popdensity" class="card">Population Density</div></a>
+       <a href="/Frontend/greenSpaces.html"><div id="greenSpaces" class="card">Green Spaces</div></a>
+       <a href="/Frontend/flood.html"><div id="flood" class="card">Flood Susceptibilty</div></a>
+        <a href="/Frontend/liveabilityIndex.html"><div id="liveability" class="card">Spatial Liveability Index</div></a>
     </section>
   </main>
 
@@ -83,6 +86,8 @@
     <p>© 2025 Urban Liveability App. All rights reserved.</p>
   </footer>
 
-  <script src="index.js"></script>
+
+  <script src="/Frontend/map-core.js" type="module"></script>
+   <script type="module" src="/Frontend/index.js"></script>
 </body>
 </html>

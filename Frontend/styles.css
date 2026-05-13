@@ -5,7 +5,7 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f4f4f4;
   color: #333;
   line-height: 1.6;
@@ -18,20 +18,55 @@ body {
   
 }
 
-#map{
+#home-map{
   width:1100px ;
   height: 600px;
 }
 
+#health-map{
+  width:1100px ;
+  height: 600px;
+}
+
+#green-map{
+  width:1100px ;
+  height: 600px;
+}
+
+#flood-map{
+  width:1100px ;
+  height: 600px;
+}
+
+#edu-map{
+  width:1100px ;
+  height: 600px;
+}
+
+#trans-map{
+  width:1100px ;
+  height: 600px;
+}
+#live-map{
+  width:1100px ;
+  height: 600px;
+}
+
+#popDens-map{
+  width:1100px ;
+  height: 600px;
+}
+
+
 #map-container{
-  margin: 50px 0 50px 0;
+  margin: 50px 0 20px 0;
 }
 .navbar {
   background-color: #2a9d8f;
   color: white;
   padding: 1rem 2rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: space-evenly;
   align-items: center;
 }
 
@@ -59,10 +94,16 @@ body {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  justify-items: center;
+  /* gap: 0.5rem; */
   width: 1100px;
   
+}
+
+.grid a{
+  text-decoration: none;
+  color: black;
 }
 
 .card {
@@ -75,6 +116,8 @@ body {
   align-items: center;
   font-weight: bold;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  height: 120px;
+  width: 120px;
   }
 .card:hover{
   cursor: pointer;
@@ -99,4 +142,40 @@ footer {
 .my-tooltip{
   background-color: #d48713;
   cursor:crosshair;
+}
+
+.info.legend {
+  
+    background: white;
+    padding: 5px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    text-align: center;
+   
+}
+.info.legend h4 {
+    margin: 0 0 5px;
+    color: #777;
+    font-size: 10px;
+}
+.info.legend img {
+    max-width: 100px;
+    height: auto;
+}
+
+
+
+#analytics-panel {
+  width: 30%;
+  height: 100vh;
+  float: right;
+  padding: 15px;
+  background-color: #f5f5f5;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#results {
+  margin-top: 15px;
 }

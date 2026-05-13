@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Liveability Web-based Map</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- 1. CSS FILES FIRST -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@geoman-io/leaflet-geoman-free@latest/dist/leaflet-geoman.css">
+<!-- Leaflet-Measure CSS -->
+<link rel="stylesheet" href="/Frontend/lib/leaflet-ruler.css">
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/gokertanrisever/leaflet-ruler@master/src/leaflet-ruler.css"
+    integrity="sha384-P9DABSdtEY/XDbEInD3q+PlL+BjqPCXGcF8EkhtKSfSTr/dS5PBKa9+/PMkW2xsY"
+    crossorigin="anonymous"
+/>
+
+<!-- Geocoder CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+
+<!-- 2. CORE JAVASCRIPT (LEAFLET) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+<!-- 3. PLUGIN JAVASCRIPT (Any order after Leaflet is fine) -->
+<!-- Geocoder Plugin -->
+<script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+<script src="/Frontend/lib/leaflet-ruler.js"></script>
+<script
+    src="https://cdn.jsdelivr.net/gh/gokertanrisever/leaflet-ruler@master/src/leaflet-ruler.js"
+    integrity="sha384-8SqKZR7V8uOetpjjbcNJHvwuHpb074WS0UXjCLhzfJUqYn3B/uWx1WVv5mwRp1mV"
+    crossorigin="anonymous"
+></script>
+<script src="https://cdn.jsdelivr.net/npm/@geoman-io/leaflet-geoman-free@latest/dist/leaflet-geoman.min.js"></script>
+</head>
+<body>
+    <header>
+      <!-- <p id="work">Page under construction @ Group 2</p> -->
+      
+    <header>
+    <nav class="navbar">
+      <h1>Interactive Liveability GIS-based WebApp</h1>
+      <ul class="nav-links">
+        <li><a href="/Frontend/index.html">Home</a></li>
+        <!-- <li><a href="/Frontend/team.html">The Team</a></li> -->
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Flood Susceptibilty</h2>
+      <p>
+        Flood susceptibility is a measure of an area's proneness to being inundated by floodwaters based on its physical characteristics. 
+        Factors such as low elevation, gentle slopes, poor soil drainage, and impervious surfaces all contribute to an area's high susceptibility. 
+        It is a key component of flood risk assessment used for mitigation and planning.
+      </p>
+      <p>
+        <h3>Data source(s):</h3>
+        <p>Digital elevation model, slope, LULC, green spaces, NDVI</p>
+      </p>
+      <p>
+        <h3>Spatial Analysis</h3>
+        <p>The flood susceptibility map was achieved by reclassifying five indicators into a common liveability score, then combining them with weights to produce a single raster map.</p>
+        
+      </p>
+    </section>
+
+    <section id="map-container">
+      <div id="flood-map"></div>
+
+    </section>
+
+    <section class="grid">
+       <a href="/Frontend/health.html"><div id="health" class="card">Health Spatial Accessibility</div></a>
+       <a href="/Frontend/education.html"><div id="education" class="card">Educational Spatial Accessibility</div></a>
+       <a href="/Frontend/transport.html"><div id="transport" class="card">Transportation Spatial Accessibility</div></a>
+       <a href="/Frontend/popDensity.html"><div id="popdensity" class="card">Population Density</div></a>
+       <a href="/Frontend/greenSpaces.html"><div id="greenSpaces" class="card">Green Spaces</div></a>
+       <a href="#"><div id="flood" class="card">Flood Susceptibilty</div></a>
+       <a href="/Frontend/liveabilityIndex.html"><div id="liveability" class="card">Spatial Liveability Index</div></a>
+    </section>
+  </main>
+
+
+
+  <footer>
+    <p>© 2025 Urban Liveability App. All rights reserved.</p>
+  </footer>
+
+  <script src="/Frontend/map-core.js" type="module"></script>
+   <script type="module" src="/Frontend/index.js"></script>
+</body>
+</html>
