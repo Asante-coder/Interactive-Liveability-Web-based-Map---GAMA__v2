@@ -123,6 +123,24 @@ function _countFacilities(districts, facilityData) {
 }
 
 // ---------------------------------------------------------------------------
+// Per-district breakdown rows — horizontal bars (polygon + facility data)
+// ---------------------------------------------------------------------------
+function _breakdownRows(counts) {
+    const maxCount = Math.max(...counts.map(d => d.count), 1);
+    return counts.map(d => {
+        const pct = Math.round((d.count / maxCount) * 100);
+        return `
+            <div class="ip-breakdown-row">
+                <span class="ip-breakdown-name" title="${d.name}">${d.name}</span>
+                <div class="ip-breakdown-track">
+                    <div class="ip-breakdown-fill" style="width:${pct}%"></div>
+                </div>
+                <span class="ip-breakdown-count">${d.count}</span>
+            </div>`;
+    }).join('');
+}
+
+// ---------------------------------------------------------------------------
 // Render panel content
 // ---------------------------------------------------------------------------
 function _render({ selectionType, districts, areaKm2, counts, config }) {
@@ -156,7 +174,7 @@ function _render({ selectionType, districts, areaKm2, counts, config }) {
         </div>
 
         <div class="ip-section">
-            <div class="ip-label">District(s)</div>
+            <div class="ip-label">District(s)${!isPoint && names.length > 1 ? ` (${names.length})` : ''}</div>
             ${names.map(n => `<span class="ip-tag">${n}</span>`).join('')}
         </div>
 
@@ -164,6 +182,14 @@ function _render({ selectionType, districts, areaKm2, counts, config }) {
         <div class="ip-section">
             <div class="ip-label">Selection area</div>
             <div class="ip-stat">${areaKm2} <span class="ip-stat-unit">km²</span></div>
+        </div>` : ''}
+
+        ${!isPoint && counts && counts.length > 0 ? `
+        <div class="ip-section">
+            <div class="ip-label">${config.facilityLabel || 'Facilities'} by district</div>
+            <div class="ip-breakdown">
+                ${_breakdownRows(counts)}
+            </div>
         </div>` : ''}
 
         <div class="ip-section">
